@@ -1,8 +1,9 @@
 import { Navigate, Outlet } from "react-router";
-import { getToken } from "@/utils/auth";
+import { getToken, isTokenValid, removeToken } from "@/utils/auth";
 
 const ProtectedRoute = () => {
-  const isAuthenticated = !!getToken();
+  const isAuthenticated = !!getToken() && isTokenValid();
+  if (!isAuthenticated) removeToken();
   return isAuthenticated ? <Outlet /> : <Navigate to="/login" replace />;
 };
 

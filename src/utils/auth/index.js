@@ -40,7 +40,8 @@ export const isTokenValid = () => {
   try {
     const decoded = jwtDecode(token);
     const currentTime = Date.now() / 1000;
-    return decoded.exp > currentTime;
+    // Tokens issued before expiry was added carry no exp; treat them as valid (the backend decides).
+    return !decoded.exp || decoded.exp > currentTime;
   } catch (error) {
     console.error("Invalid token during validation:", error);
     return false;
